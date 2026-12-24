@@ -161,3 +161,56 @@ h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card he
 /* ===== Garam Masala heading weight ===== */
 h1, h2 { font-weight: 400; letter-spacing: 0; } /* Rozha One has one weight, so headings keep its regular */
 .logo { font-weight: 400; } /* name in the header in the same weight */
+
+/* ===== Garam Masala's own look: block-printed cloth and spice tins ===== */
+.garam { --peacock: #0E4F4C; --peacock-2: #15625E; --mint: #E4F0EC; --saffron: #E0861A; --chili: #B3261E; --turmeric: #F2B544; --yatra: 'Yatra One', 'Rozha One', serif; background: var(--mint); } /* peacock teal, saffron, chili and turmeric */
+.garam .site-header, .garam .prices, .garam .visit { background-color: var(--peacock); } /* dark bands go peacock */
+.garam h1, .garam h2, .garam .logo { font-family: var(--yatra); font-weight: 400; letter-spacing: 0; } /* lettering drawn from Devanagari strokes */
+.garam .hero h1 { font-size: clamp(3rem, 7vw, 5.6rem); line-height: 1.05; } /* big, warm headline */
+.garam h2 { color: var(--peacock); } /* peacock headings on the mint */
+.garam .prices h2, .garam .visit h2 { color: #fff; } /* white on the peacock bands */
+.garam .eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--chili); } /* plain small label */
+.garam .eyebrow-light { color: var(--turmeric); } /* turmeric on peacock */
+.garam .fact-label { text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--chili); } /* plain labels on the fact cards */
+
+/* A band of block-print pattern, like the border of a printed tablecloth */
+.garam .flag-stripe { height: 18px; background-color: var(--saffron); background-image: radial-gradient(circle at center, var(--chili) 3px, transparent 3.5px), radial-gradient(circle at center, var(--turmeric) 6px, transparent 6.5px); background-size: 18px 18px, 36px 18px; background-position: 0 0, 9px 0; } /* stamped dots on saffron */
+
+/* Photos framed with the same block-print border */
+.garam .inside-img, .garam .cut-img { border-radius: 4px; border: 14px solid transparent; border-image: repeating-linear-gradient(45deg, var(--saffron) 0 8px, var(--chili) 8px 12px, var(--turmeric) 12px 20px) 14; box-shadow: none; } /* patterned frame instead of a soft shadow */
+
+/* Spice meter: five dots from mild yellow to hot red, under "Mild to hot" */
+.spice-meter { display: flex; gap: 6px; margin-top: 10px; } /* row of dots */
+.spice-meter i { width: 16px; height: 16px; border-radius: 50%; background: var(--turmeric); } /* first dot, mild */
+.spice-meter i:nth-child(2) { background: #EDA02E; } /* a little hotter */
+.spice-meter i:nth-child(3) { background: var(--saffron); } /* medium */
+.spice-meter i:nth-child(4) { background: #CB5A1B; } /* hot */
+.spice-meter i:nth-child(5) { background: var(--chili); } /* hottest */
+
+/* Menu: dish names in the lettering, turmeric rules between dishes */
+.garam .price-list li { border-bottom: 1px solid rgba(242, 181, 68, 0.4); } /* turmeric rule */
+.garam .price-list .name { font-family: var(--yatra); font-weight: 400; font-size: 1.5rem; } /* dish names */
+.garam .svc-desc { color: #BFD8D3; } /* soft mint description on peacock */
+
+/* Quiet cards and saffron buttons */
+.garam .service-card, .garam .fact, .garam .steps li, .garam .review { border: 0; background: #F7FBF9; box-shadow: none; } /* pale panels on the mint */
+.garam .service-card:hover { transform: none; } /* no hover lift */
+.garam .service-card { border-top: 5px solid var(--saffron); border-radius: 4px; } /* saffron top edge on each card */
+.garam .btn-primary { background: var(--chili); box-shadow: none; } /* chili-red button, white text passes contrast */
+.garam .btn-primary:hover { background: #8F1E17; } /* darker on hover */
+.garam .site-header .btn-primary { background: var(--turmeric); color: var(--peacock); } /* turmeric call button on the dark header */
+.garam .steps li::before { background: var(--peacock); } /* peacock number disc */
+.garam .review::before { color: var(--saffron); } /* saffron stars */
+.garam .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.garam .link-row .text-link { margin-top: 0; } /* the row holds the space above */
+.garam .hours-table { background: var(--peacock-2); } /* hours card a shade lighter */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .garam .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; border-top: 6px solid var(--saffron); } /* two buttons along the bottom with a saffron edge */
+  .garam .action-bar a { padding: 16px 8px; text-align: center; font-weight: 700; text-decoration: none; color: #fff; background: var(--peacock); } /* peacock Directions button */
+  .garam .action-bar .action-main { background: var(--chili); } /* chili Call button */
+  .garam { padding-bottom: 62px; } /* room so the bar never covers the footer */
+  .garam .hero .btn-row { display: none; } /* the bottom bar already has both buttons */
+}
