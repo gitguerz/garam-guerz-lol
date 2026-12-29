@@ -986,3 +986,5 @@ body.motion-paused [data-reveal] { transition: none !important; }
     clip-path: none !important;
   }
 }
+
+.filter-cta { margin: 1.2rem 0 0; } /* space above the menu filter buttons (was an inline style) */
